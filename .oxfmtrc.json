@@ -1,0 +1,9 @@
+{
+  "ignorePatterns": [
+    ".agents/**",
+    "src/routeTree.gen.ts",
+    "skills-lock.json",
+    "package-lock.json",
+    "dist/**"
+  ]
+}

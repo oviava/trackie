@@ -1,0 +1,9 @@
+# Add this section to ~/.codex/config.toml. Replace both paths with absolute paths.
+# Run "command -v node" and "pwd" from the Trackie checkout to find them.
+[mcp_servers.trackie]
+command = "/absolute/path/to/node"
+args = ["/absolute/path/to/trackie/scripts/mcp.ts"]
+
+# Optional. By default Trackie uses data/trackie.sqlite in the checkout.
+# [mcp_servers.trackie.env]
+# TRACKIE_DB = "/absolute/path/to/trackie.sqlite"

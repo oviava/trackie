@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "effect-ts": {
+      "commit": "155c50c911f9c99c294ef8a4461981c5bbe6453e",
+      "computedHash": "0e5d926566561f7fe206f5f60c1c53e21d1519fd6de8408a7e3c9934d55ad04f",
+      "skillPath": "skills/effect-ts/SKILL.md",
+      "source": "Effect-TS/skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

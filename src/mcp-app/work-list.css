@@ -1,0 +1,15 @@
+@import "../styles.css";
+:root[data-theme="dark"] #workview {
+  color-scheme: dark;
+}
+:root[data-theme="light"] #workview {
+  color-scheme: light;
+}
+body {
+  background: transparent;
+}
+#workview .w-undo button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

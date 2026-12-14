@@ -1,0 +1,202 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "oxc", "eslint", "unicorn", "node", "react"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "settings": {
+    "react": {
+      "version": "19.3"
+    }
+  },
+  "rules": {
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "error",
+    "react/require-render-return": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/capitalized-calls": "off",
+    "react/error-boundaries": "off",
+    "react/exhaustive-effect-dependencies": "off",
+    "react/forward-ref-uses-ref": "off",
+    "react/globals": "off",
+    "react/hooks": "off",
+    "react/iframe-missing-sandbox": "off",
+    "react/immutability": "off",
+    "react/incompatible-library": "off",
+    "react/jsx-no-constructed-context-values": "off",
+    "react/jsx-no-script-url": "off",
+    "react/jsx-props-no-spread-multi": "off",
+    "react/memo-dependencies": "off",
+    "react/no-array-index-key": "off",
+    "react/no-deriving-state-in-effects": "off",
+    "react/no-did-mount-set-state": "off",
+    "react/no-did-update-set-state": "off",
+    "react/no-namespace": "off",
+    "react/no-object-type-as-default-prop": "off",
+    "react/no-this-in-sfc": "off",
+    "react/no-unsafe": "off",
+    "react/no-unstable-nested-components": "off",
+    "react/no-will-update-set-state": "off",
+    "react/preserve-manual-memoization": "off",
+    "react/purity": "off",
+    "react/react-in-jsx-scope": "off",
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "react/set-state-in-render": "off",
+    "react/static-components": "off",
+    "react/style-prop-object": "off",
+    "react/use-memo": "off",
+    "react/void-dom-elements-no-children": "off",
+    "react/void-use-memo": "off",
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "fixStyle": "inline-type-imports"
+      }
+    ],
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-deprecated": "warn",
+    "import/no-duplicates": "error",
+    "import/no-self-import": "error",
+    "import/no-empty-named-blocks": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-useless-empty-export": "error",
+    "eslint/no-console": "error",
+    "eslint/no-var": "error",
+    "eslint/no-useless-constructor": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "eslint/no-unneeded-ternary": "error",
+    "eslint/no-useless-concat": "error",
+    "oxc/misrefactored-assign-op": "error",
+    "unicorn/prefer-array-flat-map": "error",
+    "unicorn/no-accessor-recursion": "error",
+    "oxc/no-map-spread": "off",
+    "eslint/object-shorthand": "off",
+    "eslint/no-shadow": "off",
+    "eslint/no-unused-vars": "off",
+    "eslint/require-yield": "off",
+    "eslint/no-fallthrough": "off",
+    "eslint/no-await-in-loop": "off",
+    "unicorn/no-new-array": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "unicorn/require-post-message-target-origin": "off",
+    "unicorn/prefer-add-event-listener": "off",
+    "unicorn/prefer-set-has": "off",
+    "no-underscore-dangle": "off",
+    "typescript/no-explicit-any": "off",
+    "typescript/no-empty-interface": "off",
+    "typescript/ban-ts-comment": "off",
+    "typescript/no-namespace": "off",
+    "typescript/no-non-null-assertion": "off",
+    "typescript/no-dynamic-delete": "off",
+    "typescript/no-invalid-void-type": "off",
+    "typescript/no-unsafe-function-type": "off",
+    "typescript/unified-signatures": "off",
+    "typescript/no-empty-object-type": "off",
+    "typescript/no-confusing-non-null-assertion": "off",
+    "typescript/array-type": [
+      "error",
+      {
+        "default": "generic",
+        "readonly": "generic"
+      }
+    ],
+    "typescript/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^(effect|@effect/[^/]+)(/(.*/)?[a-z][a-z0-9]*)?$",
+            "message": "Import the specific module, for example effect/Effect.",
+            "caseSensitive": true
+          },
+          {
+            "regex": "^\\.{1,2}/.*\\.js$",
+            "message": "Use the source extension for local TypeScript imports."
+          }
+        ]
+      }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "src/routeTree.gen.ts",
+    "dist/**",
+    "test-results/**",
+    "playwright-report/**",
+    ".tanstack/**",
+    ".output/**",
+    "data/**",
+    ".agents/**"
+  ],
+  "overrides": [
+    {
+      "files": ["src/**/*.tsx"],
+      "excludeFiles": ["src/mcp-app/work-list.tsx"],
+      "rules": {
+        "react/only-export-components": ["error", { "allowConstantExport": true }]
+      }
+    },
+    {
+      "files": ["src/components/ui/{badge,button,toggle}.tsx"],
+      "rules": {
+        "react/only-export-components": [
+          "error",
+          {
+            "allowConstantExport": true,
+            "allowExportNames": ["badgeVariants", "buttonVariants", "toggleVariants"]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["scripts/mcp.ts", "src/store.ts"],
+      "rules": {
+        "react/rules-of-hooks": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts"],
+      "rules": {
+        "react/jsx-key": "off",
+        "react/no-string-refs": "off"
+      }
+    },
+    {
+      "files": ["scripts/**", "tests/**"],
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    }
+  ]
+}

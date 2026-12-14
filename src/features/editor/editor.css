@@ -1,0 +1,39 @@
+#workview .w-editor {
+  margin-top: 14px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+#workview .w-editor.w-new {
+  margin: 0;
+  padding: 16px var(--gutter);
+  background: var(--pale);
+  border-top: none;
+  border-bottom: 1px solid var(--line);
+}
+#workview .w-editor label {
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--label);
+  min-width: 0;
+}
+#workview .w-editfields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 10px;
+}
+#workview .w-editor [data-slot="field"] {
+  min-width: 0;
+  gap: 4px;
+}
+#workview .w-editor .w-remove {
+  color: light-dark(#a23831, #ffaba6);
+  margin-left: auto;
+}
+@container (max-width:650px) {
+  #workview .w-editfields {
+    grid-template-columns: 1fr;
+  }
+}

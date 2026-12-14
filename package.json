@@ -1,0 +1,63 @@
+{
+  "name": "trackie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.unit.ts && playwright test",
+    "dev": "vite dev",
+    "build": "vite build && npm run build:mcp",
+    "preview": "vite preview",
+    "mcp": "node scripts/mcp.ts",
+    "lint": "oxlint --type-aware .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "typecheck": "tsc --noEmit",
+    "build:mcp": "node scripts/build-mcp-app.ts",
+    "tracking": "node scripts/setup-tracking.ts",
+    "build:desktop-server": "vite build && node scripts/build-desktop.ts",
+    "desktop:build": "PATH=\"$HOME/.cargo/bin:$PATH\" tauri build",
+    "desktop": "open src-tauri/target/release/bundle/macos/Trackie.app",
+    "test:desktop": "node --test tests/desktop.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@tanstack/react-query": "5.101.4",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "effect": "4.2.1",
+    "lucide-react": "1.90.0",
+    "radix-ui": "1.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "srvx": "1.0.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  },
+  "engines": {
+    "node": ">=26.12.0 <27"
+  }
+}

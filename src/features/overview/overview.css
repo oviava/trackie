@@ -1,0 +1,1056 @@
+#workview {
+  --base: light-dark(#fff, #1b1c20);
+  --text: light-dark(#1c2028, #f2f3f5);
+  --soft: light-dark(#636b79, #a8b0be);
+  --label: light-dark(#474f5e, #c0c6d1);
+  --line: light-dark(#e8eaef, #33363d);
+  --edge: light-dark(#dce0e7, #3e424b);
+  --pale: light-dark(#f8f9fb, #22242b);
+  --icon: light-dark(#f2f4f7, #2c2f37);
+  --blue: light-dark(#345ad6, #9fb6ff);
+  --bluefill: light-dark(#ecf2ff, #252f4c);
+  --amber: light-dark(#985006, #ffc574);
+  --amberfill: light-dark(#fff1d9, #49341e);
+  --green: light-dark(#12805b, #6ad6ac);
+  --mint: light-dark(#e7f6f0, #1b3c33);
+  --gray: light-dark(#657083, #b5bcce);
+  --rail: light-dark(#e1e5eb, #404550);
+  --gutter: clamp(16px, 2.7cqw, 30px);
+  --rowpad: 14px;
+  --cols: minmax(0, 1.42fr) minmax(0, 1.12fr) minmax(0, 1fr) 68px 17px;
+  font:
+    14px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--base);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  container-type: inline-size;
+  overflow: hidden;
+  text-align: left;
+}
+#workview * {
+  box-sizing: border-box;
+}
+#workview button,
+#workview select,
+#workview input {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  letter-spacing: inherit;
+  text-transform: none;
+  text-align: inherit;
+  white-space: normal;
+}
+#workview button,
+#workview select {
+  cursor: pointer;
+}
+#workview button:focus-visible,
+#workview .w-tools :is(.w-search, .w-select):focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+#workview input:focus,
+#workview select:focus {
+  outline: none;
+}
+#workview svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 1.85;
+}
+#workview .w-top,
+#workview .w-tools,
+#workview .w-tools :is(.w-search, .w-select),
+#workview nav [data-slot="toggle-group"],
+#workview nav button,
+#workview .w-identity,
+#workview .w-field,
+#workview .w-finish,
+#workview .w-bottom,
+#workview .w-detailhead,
+#workview .w-controls,
+#workview .w-controls button,
+#workview .w-event,
+#workview .w-undo {
+  display: flex;
+  align-items: center;
+}
+#workview .w-top {
+  padding: 22px var(--gutter) 11px;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#workview h1 {
+  font:
+    650 25px/1.25 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: -0.9px;
+  color: inherit;
+  margin: 0;
+}
+#workview .w-tools {
+  gap: 9px;
+}
+#workview .w-tools :is(.w-search, .w-select) {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  gap: 8px;
+  color: var(--soft);
+  font-size: 13px;
+  min-height: 35px;
+  padding: 0 10px;
+  position: relative;
+}
+#workview .w-tools input {
+  width: 123px;
+  color: var(--text);
+}
+#workview .w-tools select {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 7px 30px 7px 34px;
+  font-weight: 500;
+  color: var(--text);
+}
+#workview .w-tools select option {
+  background: var(--base);
+  color: var(--text);
+}
+#workview .w-tools .w-select {
+  padding: 0;
+}
+#workview .w-select [data-slot="native-select-wrapper"] {
+  min-width: 0;
+}
+#workview [data-slot="native-select-icon"],
+#workview textarea::placeholder,
+#workview input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+#workview .w-select svg {
+  position: absolute;
+  pointer-events: none;
+  left: 11px;
+  color: var(--label);
+}
+#workview .w-select svg:last-child {
+  left: auto;
+  right: 9px;
+  width: 14px;
+}
+#workview nav [data-slot="toggle-group"] {
+  width: 100%;
+  border-radius: 0;
+  padding: 0 var(--gutter);
+  gap: clamp(12px, 2.8cqw, 32px);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#workview nav button {
+  gap: 7px;
+  position: relative;
+  font-size: 13px;
+  padding: 13px 0 15px;
+  color: var(--soft);
+  font-weight: 500;
+  justify-content: center;
+}
+#workview nav button:hover,
+#workview nav button[aria-pressed="true"] {
+  color: var(--text);
+}
+#workview nav button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  left: 0;
+  right: 0;
+  background: var(--text);
+  border-radius: 2px;
+}
+#workview nav button[aria-pressed="true"] {
+  font-weight: 620;
+}
+#workview [data-kind="ask"] {
+  --tint: var(--amberfill);
+  --signal: var(--amber);
+  --mark: light-dark(#e99324, #f4b65b);
+}
+#workview [data-kind="run"] {
+  --tint: var(--bluefill);
+  --signal: var(--blue);
+  --mark: light-dark(#4a73f1, #97b0ff);
+}
+#workview [data-kind="wait"] {
+  --tint: var(--icon);
+  --signal: var(--gray);
+  --mark: var(--gray);
+}
+#workview [data-kind="done"] {
+  --tint: var(--mint);
+  --signal: var(--green);
+  --mark: var(--green);
+}
+#workview .w-count {
+  background: var(--tint, var(--icon));
+  color: var(--signal, var(--label));
+  border-radius: 6px;
+  min-width: 20px;
+  text-align: center;
+  padding: 1px 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#workview .w-grid {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  gap: clamp(10px, 1.8cqw, 20px);
+  padding: var(--rowpad) var(--gutter);
+  width: 100%;
+  text-align: left;
+  justify-content: normal;
+}
+#workview .w-head {
+  background: var(--pale);
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 500;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#workview .w-task {
+  border-bottom: 1px solid var(--line);
+}
+#workview .w-task:last-child {
+  border-bottom: 0;
+}
+#workview .w-summary:hover > button.w-grid,
+#workview .w-grid[aria-expanded="true"] {
+  background: var(--pale);
+}
+#workview .w-identity {
+  gap: 12px;
+  min-width: 0;
+}
+#workview .w-symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--icon);
+  color: var(--label);
+}
+#workview .w-symbol svg {
+  width: 18px;
+  height: 18px;
+}
+#workview .w-title {
+  display: block;
+  font-weight: 590;
+  letter-spacing: -0.23px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#workview .w-by {
+  font-size: 12px;
+  color: var(--soft);
+  display: block;
+  margin-top: 3px;
+  letter-spacing: 0.03px;
+}
+#workview .w-by b {
+  font-weight: 400;
+  padding: 0 5px;
+}
+#workview .w-field {
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+}
+#workview .w-field svg {
+  width: 15px;
+  height: 15px;
+  color: var(--signal);
+  stroke-width: 2;
+}
+#workview [data-kind="ask"] .w-field {
+  background: var(--tint);
+  color: var(--signal);
+  font-weight: 550;
+  padding: 4px 8px;
+  display: inline-flex;
+  border-radius: 6px;
+}
+#workview .w-state {
+  min-width: 0;
+}
+#workview .w-pips {
+  margin: 8px 0 0 22px;
+  display: flex;
+  gap: 3px;
+  width: min(114px, 75%);
+}
+#workview .w-pips i {
+  background: var(--rail);
+  height: 4px;
+  flex: 1;
+  max-width: 23px;
+  border-radius: 2px;
+}
+#workview .w-pips .past {
+  background: color-mix(in srgb, var(--mark) 48%, var(--base));
+}
+#workview .w-pips .present {
+  background: var(--mark);
+}
+#workview .w-next {
+  font-size: 13px;
+  color: var(--label);
+}
+#workview .w-when {
+  font-size: 12px;
+  color: var(--soft);
+  text-align: right;
+}
+#workview .w-exp {
+  display: flex;
+  color: var(--soft);
+  justify-content: flex-end;
+}
+#workview .w-exp svg {
+  width: 15px;
+  height: 15px;
+}
+#workview .w-bottom {
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px var(--gutter);
+  background: var(--pale);
+  color: var(--label);
+}
+#workview .w-finish {
+  gap: 9px;
+  font-weight: 500;
+  font-size: 13px;
+}
+#workview .w-finish svg {
+  color: var(--green);
+}
+#workview .w-bottom:hover {
+  color: var(--text);
+}
+#workview .w-detail {
+  padding: 0 var(--gutter) 18px calc(var(--gutter) + 46px);
+  background: var(--pale);
+  font-size: 13px;
+}
+#workview .w-detailhead {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+#workview .w-copy {
+  max-width: 72ch;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#workview .w-controls {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+#workview .w-controls button,
+#workview .w-clear {
+  padding: 7px 11px;
+  border: 1px solid var(--edge);
+  background: var(--base);
+  color: var(--text);
+  border-radius: 7px;
+  font-weight: 550;
+  gap: 6px;
+  font-size: 12px;
+}
+#workview .w-controls button[data-variant="default"] {
+  background: var(--text);
+  color: var(--base);
+  border-color: var(--text);
+}
+#workview .w-controls button:hover,
+#workview .w-clear:hover {
+  box-shadow: 0 0 0 1px var(--soft);
+}
+#workview .w-logtoggle {
+  flex: none;
+  gap: 5px;
+  color: var(--soft);
+  font-size: 12px;
+}
+#workview .w-logtoggle svg {
+  width: 14px;
+  height: 14px;
+}
+#workview .w-logtoggle:is(:hover, [aria-expanded="true"]) {
+  color: var(--text);
+}
+#workview .w-events {
+  padding-top: 6px;
+  border-top: 1px solid var(--edge);
+}
+#workview .w-event {
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 6px;
+}
+#workview .w-event span:first-child {
+  font-size: 12px;
+  min-width: 58px;
+  color: var(--soft);
+}
+#workview .w-undo {
+  gap: 10px;
+  padding: 10px var(--gutter);
+  background: var(--mint);
+  color: var(--green);
+  font-size: 13px;
+  justify-content: space-between;
+}
+#workview .w-undo button {
+  text-decoration: underline;
+  font-weight: 550;
+  flex: none;
+}
+#workview .w-empty [data-slot="empty-description"] {
+  color: inherit;
+}
+#workview .w-empty {
+  padding: 42px var(--gutter);
+  text-align: center;
+  color: var(--soft);
+}
+#workview .w-clear {
+  margin: 12px auto 0;
+  display: block;
+}
+
+@container (max-width:790px) {
+  #workview .w-symbol {
+    display: none;
+  }
+  #workview .w-detail {
+    padding-left: var(--gutter);
+  }
+  #workview .w-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.18fr) minmax(0, 0.94fr) 52px 14px;
+    gap: 10px;
+  }
+}
+@container (max-width:650px) {
+  #workview .w-head {
+    display: none;
+  }
+  #workview .w-task .w-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) 40px 13px;
+    gap: 4px 9px;
+  }
+  #workview .w-identity {
+    grid-column: 1;
+    grid-row: 1/3;
+  }
+  #workview .w-state {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #workview .w-next {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+    color: var(--soft);
+  }
+  #workview .w-next:not(:empty):before {
+    content: "Next · ";
+  }
+  #workview .w-when {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  #workview .w-exp {
+    grid-column: 4;
+    grid-row: 1/3;
+  }
+  #workview .w-pips {
+    display: none;
+  }
+  #workview nav [data-slot="toggle-group"] {
+    gap: 0;
+    justify-content: space-between;
+  }
+  #workview nav button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #workview .w-detailhead {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #workview .w-title {
+    font-size: 13px;
+  }
+  #workview .w-top {
+    padding-block: 16px 6px;
+  }
+  #workview .w-tools {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  #workview .w-tools input {
+    width: 95px;
+  }
+  #workview .w-tools :is(.w-search, .w-select) {
+    min-width: 0;
+  }
+  #workview .w-search {
+    flex: 1;
+    max-width: 155px;
+  }
+  #workview .w-tools input {
+    width: 100%;
+  }
+}
+@container (max-width:505px) {
+  #workview .w-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    gap: 10px 6px;
+  }
+  #workview h1 {
+    font-size: 21px;
+  }
+  #workview .w-tools {
+    display: contents;
+  }
+  #workview .w-search {
+    grid-area: 2 / 1 / 3 / 2;
+    max-width: none;
+  }
+  #workview .w-select {
+    grid-area: 2 / 2 / 3 / -1;
+  }
+  #workview .w-top .w-icon-btn:last-child {
+    grid-column: -2;
+    justify-self: end;
+  }
+  #workview .w-task .w-grid {
+    grid-template-columns: minmax(0, 1fr) auto 15px;
+    gap: 7px;
+  }
+  #workview .w-identity {
+    grid-row: 1;
+  }
+  #workview .w-state {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: inline-flex;
+  }
+  #workview .w-next {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  #workview .w-next:empty {
+    display: none;
+  }
+  #workview .w-when {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #workview .w-exp {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  #workview .w-title {
+    font-size: 14px;
+  }
+  #workview nav button {
+    flex-direction: column-reverse;
+    gap: 3px;
+    padding-block: 9px;
+  }
+  #workview .w-count {
+    font-size: 13px;
+  }
+  #workview .w-detail {
+    padding-top: 2px;
+  }
+}
+@media (pointer: coarse) {
+  #workview .w-tools :is(.w-search, .w-select),
+  #workview .w-tools select,
+  #workview .w-controls button,
+  #workview .w-logtoggle,
+  #workview .w-clear,
+  #workview .w-undo button {
+    min-height: 44px;
+  }
+  #workview .w-tools input {
+    font-size: 16px;
+  }
+}
+#workview {
+  color-scheme: light dark;
+}
+#workview .w-tools .w-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  min-height: 35px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--label);
+  border: 1px solid var(--edge);
+}
+#workview .w-tools .w-icon-btn:hover,
+#workview .w-tools .w-icon-btn[aria-pressed="true"] {
+  background: var(--icon);
+}
+#workview .w-tools .w-icon-btn[aria-pressed="true"] {
+  color: var(--blue);
+}
+#workview .w-tools select {
+  max-width: 164px;
+  text-overflow: ellipsis;
+}
+#workview .w-event span:first-child {
+  min-width: 50px;
+}
+#workview .w-detail,
+#workview .w-state,
+#workview .w-next,
+#workview .w-by,
+#workview .w-copy,
+#workview .w-undo {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#workview .w-field {
+  max-width: 100%;
+}
+#workview .w-field > span {
+  min-width: 0;
+}
+#workview .w-grid[aria-expanded="false"] :is(.w-field > :where(span), .w-title, .w-next, .w-by) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#workview .w-grid[aria-expanded="false"] .w-by {
+  -webkit-line-clamp: 1;
+}
+#workview .w-grid[aria-expanded="false"] .w-next {
+  -webkit-line-clamp: 3;
+}
+#workview .w-grid[aria-expanded="true"] .w-by {
+  white-space: normal;
+}
+#workview .w-identity > span:last-child {
+  min-width: 0;
+}
+
+#workview .w-detail .w-inline {
+  max-width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#workview .w-controls {
+  margin-top: 0;
+}
+#workview .w-editor input,
+#workview .w-editor select,
+#workview .w-controls select {
+  border: 1px solid var(--edge);
+  color: var(--text);
+  background: var(--base);
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+#workview [data-slot="native-select-wrapper"] {
+  max-width: 100%;
+}
+#workview .w-editor select,
+#workview .w-controls select {
+  padding-right: 34px;
+}
+#workview .w-editor input:focus,
+#workview .w-editor select:focus,
+#workview .w-controls select:focus {
+  outline: 2px solid var(--blue);
+}
+#workview button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#workview .w-inline a,
+#workview button.w-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#workview .w-inline a:hover,
+#workview button.w-link:hover {
+  text-decoration: underline;
+}
+#workview .w-inline a svg,
+#workview button.w-link svg {
+  width: 13px;
+  height: 13px;
+}
+#workview .w-detailhead {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#workview .w-inline {
+  min-width: 0;
+}
+#workview .w-alert [data-slot="alert-description"] {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+#workview .w-alert {
+  padding: 10px var(--gutter);
+  color: var(--amber);
+  background: var(--amberfill);
+}
+#workview .w-grid[aria-expanded="true"] .w-state .w-field {
+  align-items: flex-start;
+}
+#workview .w-head .w-next {
+  font-size: inherit;
+  color: inherit;
+}
+#workview .w-sub {
+  font-size: 12px;
+  color: var(--soft);
+}
+#workview .w-mini {
+  margin-top: 8px;
+}
+#workview .w-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+#workview .w-tools .w-search {
+  min-width: 0;
+}
+@container (max-width:650px) {
+  #workview .w-tools select {
+    max-width: 135px;
+  }
+  #workview .w-tools {
+    gap: 6px;
+  }
+  #workview .w-top {
+    flex-wrap: wrap;
+  }
+  #workview .w-tools .w-search {
+    min-width: 100px;
+  }
+  #workview .w-tools input {
+    min-width: 0;
+  }
+}
+@container (max-width:505px) {
+  #workview .w-tools .w-search {
+    min-width: 0;
+  }
+  #workview .w-tools :is(.w-search, .w-select) {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+  #workview .w-tools .w-select select {
+    max-width: 115px;
+    padding-left: 9px;
+    padding-right: 25px;
+    margin: 0;
+  }
+  #workview .w-tools .w-select > svg:first-child {
+    display: none;
+  }
+  #workview .w-grid[aria-expanded="false"] .w-next:empty {
+    display: none;
+  }
+  #workview .w-tools input {
+    font-size: 13px;
+  }
+  #workview .w-tools .w-icon-btn {
+    width: 30px;
+  }
+  #workview nav [data-slot="toggle-group"] {
+    gap: 6px;
+  }
+  #workview nav button {
+    min-width: 0;
+  }
+}
+#workview .w-resources,
+#workview .w-resources a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+#workview .w-resources {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+#workview .w-resources .w-sub {
+  color: var(--label);
+  font-weight: 600;
+}
+#workview .w-resources a {
+  color: var(--blue);
+  text-decoration: none;
+  min-width: 0;
+}
+#workview .w-resources a:hover {
+  text-decoration: underline;
+}
+#workview .w-resources a svg {
+  width: 12px;
+  height: 12px;
+}
+#workview .w-resources .w-output {
+  color: var(--label);
+}
+@container (max-width: 650px) {
+  #workview .w-resources {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 5px 8px;
+    align-items: start;
+  }
+  #workview .w-resources > :not(.w-sub) {
+    grid-column: 2;
+  }
+}
+#workview .w-facts,
+#workview .w-facts dd {
+  margin: 0;
+}
+#workview .w-facts > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+#workview .w-facts dt,
+#workview .w-planlabel {
+  font-size: 12px;
+  color: var(--soft);
+}
+#workview .w-content {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+#workview .w-content > :is(.w-editor, .w-mini) {
+  margin-top: 0;
+}
+#workview .w-tasktools {
+  gap: 4px 16px;
+}
+#workview .w-tasktools button,
+#workview .w-tasktools a {
+  font-size: 12px;
+  font-weight: 500;
+}
+#workview .w-tasktools button {
+  background: none;
+  border: none;
+  color: var(--label);
+  padding: 4px 0;
+  border-radius: 0;
+  outline-offset: 2px;
+}
+#workview .w-tasktools button:is(:hover, [aria-expanded="true"]) {
+  color: var(--text);
+  box-shadow: none;
+  text-decoration: underline;
+}
+#workview .w-plan {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#workview .w-detail:has(> .w-plan) {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+@container (min-width: 750px) {
+  #workview .w-detail:has(> .w-plan) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 24px;
+  }
+  #workview .w-plan {
+    margin: 0;
+    padding: 0 0 0 24px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+#workview .w-planlabel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+#workview .w-planlabel > span:first-child {
+  font-weight: 600;
+  color: var(--label);
+}
+#workview .w-planlabel button {
+  margin-left: auto;
+  border-radius: 5px;
+  width: 26px;
+  height: 26px;
+}
+#workview .w-planlabel button:hover {
+  background: var(--icon);
+  color: var(--text);
+}
+#workview .w-trail {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  color: var(--soft);
+  font-size: 12px;
+}
+#workview .w-trail li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding-block: 5px;
+}
+#workview .w-trail svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+}
+#workview .w-trail .w-past svg {
+  color: var(--green);
+}
+#workview .w-trail .w-current {
+  font-weight: 600;
+  color: var(--signal);
+  background: var(--tint);
+  border-radius: 6px;
+  margin-left: -8px;
+  padding-inline: 8px;
+}
+#workview .w-trail .w-upcoming {
+  color: var(--text);
+  font-weight: 500;
+}
+@media (pointer: coarse) {
+  #workview .w-detailhead {
+    align-items: center;
+  }
+  #workview .w-planlabel button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* The row toggle and archive shortcut are siblings. Share the empty Up next column. */
+#workview .w-summary {
+  position: relative;
+}
+#workview .w-task .w-shortcut {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding-block: 0;
+}
+#workview .w-shortcut button {
+  grid-column: 3;
+  justify-self: start;
+  pointer-events: auto;
+  padding: 7px 10px;
+  color: var(--label);
+  border: 1px solid var(--edge);
+  background: var(--base);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 550;
+  gap: 6px;
+}
+#workview .w-shortcut button:hover {
+  background: var(--icon);
+  color: var(--text);
+}
+@container (505px < width <= 650px) {
+  #workview .w-summary:has(.w-shortcut) .w-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) 40px 40px 13px;
+  }
+  #workview .w-summary:has(.w-shortcut) .w-when {
+    grid-column: 4;
+  }
+  #workview .w-summary:has(.w-shortcut) .w-exp {
+    grid-column: 5;
+  }
+  #workview .w-shortcut button {
+    justify-self: center;
+    min-height: 40px;
+  }
+  #workview .w-shortcut button span {
+    display: none;
+  }
+}
+@container (max-width: 505px) {
+  #workview .w-summary:has(.w-shortcut) .w-state {
+    padding-right: 110px;
+    min-height: 36px;
+  }
+  #workview .w-shortcut button {
+    grid-column: 1/-1;
+    place-self: end;
+    margin-bottom: var(--rowpad);
+    min-height: 36px;
+  }
+}

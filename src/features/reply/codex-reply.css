@@ -1,0 +1,97 @@
+#workview .reply {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#workview .reply-target,
+#workview .reply-bottom,
+#workview .reply-target a,
+#workview .reply-target label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#workview .reply-target {
+  font-weight: 550;
+  justify-content: space-between;
+}
+#workview .reply-target a {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 450;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#workview .reply-target a:hover {
+  text-decoration: underline;
+}
+#workview .reply-target a svg {
+  width: 13px;
+  height: 13px;
+}
+#workview .reply-bottom {
+  justify-content: space-between;
+}
+#workview .reply-bottom .w-sub {
+  flex: 1 1 180px;
+}
+#workview .reply-bottom .w-controls {
+  margin-left: auto;
+}
+#workview .reply textarea,
+#workview .reply-target select {
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  line-height: 1.55;
+  background: var(--base);
+  color: var(--text);
+  resize: vertical;
+}
+#workview .reply-target select {
+  padding-right: 34px;
+}
+#workview .reply [data-slot="toggle-group-item"] {
+  max-width: 100%;
+  flex-shrink: 1;
+}
+#workview .reply textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+}
+#workview .reply textarea:focus,
+#workview .reply-target select:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+#workview .reply .w-controls button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--bluefill);
+}
+#workview .reply button {
+  overflow-wrap: anywhere;
+}
+#workview .reply [role="alert"] {
+  color: var(--amber);
+}
+#workview .reply button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#workview .reply button[data-variant="default"]:not(:disabled) {
+  background: var(--blue);
+  color: var(--base);
+  border-color: var(--blue);
+}
+@container (max-width:505px) {
+  #workview .reply textarea {
+    font-size: 16px;
+  }
+}

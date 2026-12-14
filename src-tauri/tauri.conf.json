@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Trackie",
+  "identifier": "local.trackie.desktop",
+  "build": {
+    "beforeBuildCommand": "npm run build:desktop-server",
+    "frontendDist": []
+  },
+  "app": { "windows": [] },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["icons/icon.icns"],
+    "resources": { "../dist/desktop/": "dashboard/" },
+    "macOS": { "minimumSystemVersion": "14.0", "signingIdentity": "-" }
+  }
+}
